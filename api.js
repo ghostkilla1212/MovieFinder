@@ -1,41 +1,37 @@
-// 1. Suchwort aus der Webadresse holen
 const urlParameter = new URLSearchParams(window.location.search);
 const mySearchTerm = urlParameter.get('query');
-
-// 2. Den Container für die Karten auf der Seite finden
 const container = document.querySelector('.cards-container');
 
-// Nur suchen, wenn der User wirklich ein Wort eingegeben hat
 if (mySearchTerm) {
-   
-    // HIER IST DIE KORREKTE ADRESSE MIT DEM DOLLARZEICHEN:
-    // Add the '$' for interpolation and ensure the API path is correct
-fetch(`https://api.tvmaze.com/search/shows?q=${mySearchTerm}`)
-        .then(response => response.json()) // Antwort in lesbaren Text umwandeln
+    fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(mySearchTerm)}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Suche fehlgeschlagen: ${response.status}`);
+            }
+            return response.json();
+        })
         .then(data => {
-            container.innerHTML = ""; // Container einmal leeren
-
-            // 3. Das Fließband erstellt für jeden Film eine Karte
+            container.replaceChildren();
             data.forEach(item => {
                 const show = item.show;
-               
-                // Sicherheitsnetz, falls eine Serie mal kein Poster hat
-                const posterUrl = show.image ? show.image.medium : 'https://placehold.co';
-                 const releaseYear = show.premiered ? show.premiered.slice(0, 4) : 'Unbekannt';
+                const card = document.createElement("article");
+                card.classList.add("cards");
 
+                if (show.image) {
+                    const image = document.createElement("img");
+                    image.classList.add("movie-poster");
+                    image.src = show.image.medium;
+                    image.alt = show.name;
+                    card.appendChild(image);
+                }
 
-                // 4. Deine HTML-Vorlage mit dem Bild befüllen
-                container.innerHTML += `
-                    <div class="cards">
-                        <img class="movie-poster" src="${posterUrl}" alt="${show.name}">
-                    </div>
-                `;
+                const title = document.createElement("h2");
+                title.textContent = show.name;
+                card.append(title, createShowDetailsLink(show));
+                container.appendChild(card);
             });
         })
-        .catch(error => console.error("Fehler beim Laden:", error));
-       
+        .catch(error => console.error("Error loading shows:", error));
 } else {
-    if (container) {
-        container.innerHTML = "<p>error</p>";
-    }
+    container.textContent = "Please enter a search term.";
 }

@@ -40,6 +40,25 @@ body {
     margin: 12px;
 }
 
+.show-details {
+    padding: 0 12px 12px;
+}
+
+.show-details-toggle {
+    display: inline-block;
+    background-color: #b51f2b;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    padding: 10px 14px;
+    text-decoration: none;
+}
+
+.show-details-toggle:hover {
+    background-color: #d32b38;
+}
+
 
 ::selection {
     background-color: red; /* Gelber Hintergrund */

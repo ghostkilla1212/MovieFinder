@@ -24,6 +24,7 @@ showNames.forEach((showName) => {
 
                 card.prepend(image);
             }
+            card.appendChild(createShowDetailsLink(show));
         })
-        .catch(error => console.error("Fehler beim Laden:", error));
+        .catch(error => console.error("Error loading show:", error));
 });

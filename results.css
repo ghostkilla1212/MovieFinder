@@ -16,6 +16,11 @@
     border-radius: 12px;       /* Abgerundete Ecken */
     overflow: hidden;          /* Schneidet das API-Bild an den Ecken sauber ab */
     transition: transform 0.3s ease; /* Bereitet die Karte auf coole Hover-Effekte vor */
+    color: white;
+}
+
+.cards h2 {
+    margin: 12px;
 }
 
 .movie-poster {
